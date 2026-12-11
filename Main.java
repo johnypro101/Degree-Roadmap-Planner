@@ -1,7 +1,5 @@
 import java.util.*;
-  import java.util.List;
-  import java.util.Set;
-  import java.io.*;
+import java.io.*;
   import java.nio.file.Path;
 
 
@@ -26,22 +24,27 @@ public static Scanner input = new Scanner(System.in);
       Set<String> completedIds = Set.of("CS101");
 
       System.out.println("Enter unit cap:");
-      if (!input.hasNextInt() || input.nextInt() <= 0) {
+      if (!input.hasNextInt()) {
          System.out.println("Invalid input.");
          System.exit(0);
       }
       int MAX_UNITS = input.nextInt();
-      input.nextLine();
-
-      System.out.println("Enter starting semester:");
-      if (input.next() != "fall" || input.next() != "spring") {
+      if (MAX_UNITS <= 0) {
          System.out.println("Invalid input.");
          System.exit(0);
       }
-      if (input.next() == "spring") {
-         Term firstTerm = Term.SPRING;
-      }
+      input.nextLine();
 
+      System.out.println("Enter starting semester:");
+      String semesterInput = input.next();
+      if (!semesterInput.equalsIgnoreCase("fall") && !semesterInput.equalsIgnoreCase("spring")) {
+         System.out.println("Invalid input.");
+         System.exit(0);
+      }
+      if (semesterInput.equalsIgnoreCase("spring")) {
+         firstTerm = Term.SPRING;
+      }
+      
       input.nextLine();
 
       List<String> cycle = GraphAlgorithms.findCycle(courses);
